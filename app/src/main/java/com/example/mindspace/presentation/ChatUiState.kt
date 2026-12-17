@@ -1,0 +1,28 @@
+package com.example.mindspace.presentation
+
+data class ChatMessage(
+    val id: String,
+    val text: String,
+    val role: ChatRole,
+)
+
+enum class ChatRole {
+    USER,
+    ASSISTANT,
+    SYSTEM,
+}
+
+data class ChatUiState(
+    val prompt: String = "",
+    val messages: List<ChatMessage> = emptyList(),
+    val streamingMessage: ChatMessage? = null,
+    val error: String? = null,
+    val ttftMs: Long? = null,
+    val totalTimeMs: Long? = null,
+) {
+    val isLoading: Boolean
+        get() = streamingMessage != null
+
+    val canSend: Boolean
+        get() = prompt.isNotBlank() && !isLoading
+}
