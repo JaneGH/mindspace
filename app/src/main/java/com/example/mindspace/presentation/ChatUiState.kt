@@ -1,5 +1,6 @@
 package com.example.mindspace.presentation
 
+import com.example.mindspace.domain.AiError
 import com.example.mindspace.domain.AiGenerationConfig
 
 data class ChatMessage(
@@ -18,7 +19,7 @@ data class ChatUiState(
     val prompt: String = "",
     val messages: List<ChatMessage> = emptyList(),
     val streamingMessage: ChatMessage? = null,
-    val error: String? = null,
+    val error: AiError? = null,
     val ttftMs: Long? = null,
     val totalTimeMs: Long? = null,
     val generationConfig: AiGenerationConfig =

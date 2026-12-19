@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mindspace.data.FakeAiRepository
 import com.example.mindspace.data.GeminiAiRepository
 import com.example.mindspace.presentation.ChatScreen
 import com.example.mindspace.presentation.ChatViewModel

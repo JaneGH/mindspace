@@ -3,6 +3,7 @@ package com.example.mindspace.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import android.os.SystemClock
+import com.example.mindspace.domain.AiException
 import com.example.mindspace.domain.AiGenerationConfig
 import com.example.mindspace.domain.AiRepository
 import kotlinx.coroutines.CancellationException
@@ -137,11 +138,9 @@ class ChatViewModel(
             } catch (exception: CancellationException) {
                 throw exception
 
-            } catch (exception: Exception) {
-                _uiState.update { state ->
-                    state.copy(
-                        error = exception.message?:"Can't receive answer"
-                    )
+            } catch (exception: AiException) {
+                _uiState.update {
+                    it.copy(error = exception.error)
                 }
             } finally {
                 val totalTimeMs = SystemClock.elapsedRealtime() - startTime

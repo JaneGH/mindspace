@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.mindspace.data.mapper.toMessage
 import com.itclimb.mindspace.ui.theme.MindSpaceTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -97,7 +98,7 @@ fun ChatScreen(
                 MessageInput(
                     prompt = uiState.prompt,
                     isLoading = uiState.isLoading,
-                    error = uiState.error,
+                    error = uiState.error?.toMessage(),
                     onInputChange = onInputChange,
                     onSend = onSend,
                 )
