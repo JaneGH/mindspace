@@ -1,5 +1,7 @@
 package com.example.mindspace.presentation
 
+import com.example.mindspace.domain.AiGenerationConfig
+
 data class ChatMessage(
     val id: String,
     val text: String,
@@ -19,6 +21,8 @@ data class ChatUiState(
     val error: String? = null,
     val ttftMs: Long? = null,
     val totalTimeMs: Long? = null,
+    val generationConfig: AiGenerationConfig =
+        AiGenerationConfig(),
 ) {
     val isLoading: Boolean
         get() = streamingMessage != null

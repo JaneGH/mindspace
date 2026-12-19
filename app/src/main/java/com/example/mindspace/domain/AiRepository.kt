@@ -4,12 +4,13 @@ import kotlinx.coroutines.flow.Flow
 
 interface AiRepository {
 
-        suspend fun generateResponse(
-            prompt: String
-        ): String
-
+    suspend fun generateResponse(
+        prompt: String,
+        config: AiGenerationConfig
+    ): String
 
     fun generateResponseStream(
-        prompt: String
+        prompt: String,
+        config: AiGenerationConfig
     ): Flow<String>
 }

@@ -1,6 +1,7 @@
 /build
 local.properties
 secrets.properties
+google-services.json
 .env
 *.jks
 *.keystore

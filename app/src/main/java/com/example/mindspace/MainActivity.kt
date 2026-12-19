@@ -24,6 +24,11 @@ class MainActivity : ComponentActivity() {
                     uiState = uiState,
                     onInputChange = viewModel::onInputChange,
                     onSend = viewModel::sendMessage,
+                    onTemperatureChange = viewModel::onTemperatureChange,
+                    onTopKChange = viewModel::onTopKChange,
+                    onTopPChange = viewModel::onTopPChange,
+                    onMaxOutputTokensChange = viewModel::onMaxOutputTokensChange,
+                    onResetGenerationConfig = viewModel::resetGenerationConfig,
                 )
             }
         }

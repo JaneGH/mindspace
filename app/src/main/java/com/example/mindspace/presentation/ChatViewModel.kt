@@ -3,6 +3,7 @@ package com.example.mindspace.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import android.os.SystemClock
+import com.example.mindspace.domain.AiGenerationConfig
 import com.example.mindspace.domain.AiRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -28,6 +29,54 @@ class ChatViewModel(
 
     fun stopGeneration() {
         generationJob?.cancel()
+    }
+
+    fun onTemperatureChange(value: Float) {
+        _uiState.update { state ->
+            state.copy(
+                generationConfig = state.generationConfig.copy(
+                    temperature = value
+                )
+            )
+        }
+    }
+
+    fun onTopKChange(value: Int) {
+        _uiState.update { state ->
+            state.copy(
+                generationConfig = state.generationConfig.copy(
+                    topK = value
+                )
+            )
+        }
+    }
+
+    fun onTopPChange(value: Float) {
+        _uiState.update { state ->
+            state.copy(
+                generationConfig = state.generationConfig.copy(
+                    topP = value
+                )
+            )
+        }
+    }
+
+    fun onMaxOutputTokensChange(value: Int) {
+        _uiState.update { state ->
+            state.copy(
+                generationConfig = state.generationConfig.copy(
+                    maxOutputTokens = value
+                )
+            )
+        }
+    }
+
+    fun resetGenerationConfig() {
+        _uiState.update { state ->
+            state.copy(
+                generationConfig = AiGenerationConfig()
+            )
+        }
     }
 
     fun sendMessage() {
@@ -64,7 +113,10 @@ class ChatViewModel(
             val response = StringBuilder()
 
             try {
-                repository.generateResponseStream(prompt)
+                repository.generateResponseStream(
+                    prompt,
+                    config = _uiState.value.generationConfig,
+                )
                     .filter { it.isNotEmpty() }
                     .collect { chunk ->
 
